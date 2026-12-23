@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="Manali Himalayan valley illustration">
+  <defs>
+    <linearGradient id="mnSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="65%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="mnPeak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#mnSky)"/>
+  <circle cx="135" cy="95" r="38" fill="#fef9c3" opacity="0.92"/>
+  <g fill="#fff" opacity="0.72">
+    <ellipse cx="420" cy="88" rx="60" ry="16"/>
+    <ellipse cx="468" cy="82" rx="40" ry="12"/>
+  </g>
+  <!-- Snow mountains -->
+  <polygon points="0,310 155,145 295,280 430,115 600,295 600,420 0,420" fill="url(#mnPeak)"/>
+  <polygon points="155,145 198,195 162,188 145,204 118,186" fill="#ffffff"/>
+  <polygon points="430,115 485,180 442,172 422,190 385,168" fill="#ffffff"/>
+  <!-- Green hills -->
+  <path d="M0,305 Q175,245 340,305 T600,285 L600,420 L0,420 Z" fill="#15803d"/>
+  <path d="M0,340 Q210,290 420,345 T600,325 L600,420 L0,420 Z" fill="#166534"/>
+  <!-- Winding river -->
+  <path d="M295,295 Q250,335 315,365 T285,420 L365,420 Q385,375 335,352 T320,295 Z" fill="#38bdf8" opacity="0.88"/>
+  <!-- Pine trees -->
+  <g fill="#14532d">
+    <polygon points="62,380 86,315 110,380"/>
+    <polygon points="96,390 122,320 148,390"/>
+    <polygon points="478,385 504,312 530,385"/>
+    <polygon points="518,395 546,322 574,395"/>
+  </g>
+</svg>

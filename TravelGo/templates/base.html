@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}TravelGo — Unified Cloud Travel Booking{% endblock %}</title>
+  <meta name="description" content="TravelGo by Team Pathbreakers: book buses, flights, trains, and hotels in one cloud-ready Flask platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar navbar-expand-lg tg-navbar sticky-top">
+    <div class="container">
+      <a class="tg-brand" href="{{ url_for('index') }}">
+        <span class="tg-brand-icon"><i class="bi bi-compass-fill"></i></span>
+        <span>Travel<span class="accent">Go</span></span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#tgNav" aria-controls="tgNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="tgNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link tg-nav-link {% if request.endpoint == 'buses' %}active-red{% endif %}" href="{{ url_for('buses') }}">
+              <i class="bi bi-bus-front-fill text-danger me-1"></i>Buses
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link tg-nav-link {% if request.endpoint == 'flights' %}active-blue{% endif %}" href="{{ url_for('flights') }}">
+              <i class="bi bi-airplane-fill text-info me-1"></i>Flights
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link tg-nav-link {% if request.endpoint == 'trains' %}active-green{% endif %}" href="{{ url_for('trains') }}">
+              <i class="bi bi-train-front-fill text-success me-1"></i>Trains
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link tg-nav-link {% if request.endpoint == 'hotels' %}active-purple{% endif %}" href="{{ url_for('hotels') }}">
+              <i class="bi bi-buildings-fill me-1" style="color:#7c3aed;"></i>Hotels
+            </a>
+          </li>
+          {% if current_user %}
+          <li class="nav-item">
+            <a class="nav-link tg-nav-link {% if request.endpoint == 'my_bookings' %}active-primary{% endif %}" href="{{ url_for('my_bookings') }}">
+              <i class="bi bi-ticket-perforated-fill text-primary me-1"></i>My Bookings
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="mode-badge {% if app_mode == 'aws' %}mode-badge-aws{% else %}mode-badge-local{% endif %}" title="Current backend storage mode">
+            <i class="bi {% if app_mode == 'aws' %}bi-cloud-check-fill{% else %}bi-hdd-fill{% endif %} me-1"></i>{{ 'AWS Mode' if app_mode == 'aws' else 'Local Demo' }}
+          </span>
+
+          {% if current_user %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-3">
+              <i class="bi bi-person-circle me-1"></i>{{ current_user.full_name.split()[0] }}
+            </a>
+            <form action="{{ url_for('logout') }}" method="post" class="d-inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button type="submit" class="btn btn-light btn-sm border fw-semibold rounded-pill px-3">
+                <i class="bi bi-box-arrow-right me-1"></i>Logout
+              </button>
+            </form>
+          {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-3">Login</a>
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm fw-semibold rounded-pill px-3">Register</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- FLASH MESSAGES -->
+  <div class="container mt-3">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm border-0 rounded-3 d-flex align-items-center gap-2" role="alert">
+            <i class="bi {% if category == 'success' %}bi-check-circle-fill{% elif category == 'danger' %}bi-exclamation-triangle-fill{% elif category == 'warning' %}bi-exclamation-circle-fill{% else %}bi-info-circle-fill{% endif %}"></i>
+            <div class="flex-grow-1">{{ message }}</div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- MAIN PAGE CONTENT -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="tg-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="tg-brand-icon" style="width:34px;height:34px;font-size:1rem;"><i class="bi bi-compass-fill"></i></span>
+            <span class="fw-bold fs-5 text-white">Travel<span class="text-info">Go</span></span>
+          </div>
+          <p class="small mb-2">
+            A unified cloud-based travel booking platform for buses, flights, trains, and hotels — built as a B.Tech CSE college project by <strong>Team Pathbreakers</strong>.
+          </p>
+          <p class="small text-warning mb-0">
+            <i class="bi bi-info-circle me-1"></i>Demo project: no real payments are processed and sample travel catalogs are used.
+          </p>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6>Book Travel</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="{{ url_for('buses') }}"><i class="bi bi-bus-front me-1 text-danger"></i>Buses</a></li>
+            <li><a href="{{ url_for('flights') }}"><i class="bi bi-airplane me-1 text-info"></i>Flights</a></li>
+            <li><a href="{{ url_for('trains') }}"><i class="bi bi-train-front me-1 text-success"></i>Trains</a></li>
+            <li><a href="{{ url_for('hotels') }}"><i class="bi bi-buildings me-1" style="color:#a78bfa;"></i>Hotels</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h6>Account &amp; Help</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            {% if current_user %}
+              <li><a href="{{ url_for('dashboard') }}">My Dashboard</a></li>
+              <li><a href="{{ url_for('my_bookings') }}">My Bookings</a></li>
+            {% else %}
+              <li><a href="{{ url_for('register') }}">Create Account</a></li>
+              <li><a href="{{ url_for('login') }}">Sign In</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('health') }}">System Health (JSON)</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h6>Project &amp; Cloud Stack</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><i class="bi bi-people-fill me-2 text-info"></i>Team: <strong class="text-white">Pathbreakers</strong></li>
+            <li><i class="bi bi-code-slash me-2 text-info"></i>Python Flask &amp; Bootstrap 5</li>
+            <li><i class="bi bi-cloud-fill me-2 text-info"></i>AWS DynamoDB, SNS, EC2, IAM</li>
+            <li><i class="bi bi-envelope-fill me-2 text-info"></i>contact@travelgo-demo.local</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="border-light opacity-25 my-4" />
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small gap-2">
+        <span>&copy; {{ current_year }} TravelGo &bull; Built by Team Pathbreakers. All rights reserved.</span>
+        <span>Running in <strong class="text-white">{{ 'AWS Cloud Mode' if app_mode == 'aws' else 'Local Persistent Mode' }}</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

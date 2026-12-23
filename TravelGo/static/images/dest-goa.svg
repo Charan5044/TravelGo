@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="Goa Beach illustration">
+  <defs>
+    <linearGradient id="goaSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="65%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="goaSea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="goaSand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#goaSky)"/>
+  <circle cx="445" cy="115" r="52" fill="#fef3c7" opacity="0.9"/>
+  <circle cx="445" cy="115" r="78" fill="#fef3c7" opacity="0.22"/>
+  <g fill="#fff" opacity="0.65">
+    <ellipse cx="140" cy="88" rx="54" ry="16"/>
+    <ellipse cx="180" cy="82" rx="40" ry="14"/>
+    <ellipse cx="340" cy="70" rx="46" ry="12"/>
+  </g>
+  <rect x="0" y="220" width="600" height="105" fill="url(#goaSea)"/>
+  <path d="M0,255 Q80,245 160,255 T320,255 T480,255 T600,255" fill="none" stroke="#e0f2fe" stroke-width="3" opacity="0.5"/>
+  <path d="M0,285 Q100,275 200,285 T400,285 T600,285" fill="none" stroke="#e0f2fe" stroke-width="2.5" opacity="0.35"/>
+  <path d="M0,318 Q180,275 360,308 T600,295 L600,420 L0,420 Z" fill="url(#goaSand)"/>
+  <path d="M0,322 Q180,280 360,312 T600,299" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.7"/>
+  <!-- Palm tree left -->
+  <path d="M105,365 Q92,255 128,155" fill="none" stroke="#78350f" stroke-width="16" stroke-linecap="round"/>
+  <g fill="#15803d">
+    <path d="M128,155 Q70,120 25,152 Q85,148 128,162 Z"/>
+    <path d="M128,155 Q85,95 45,98 Q95,120 128,160 Z"/>
+    <path d="M128,155 Q175,92 225,108 Q170,122 128,160 Z"/>
+    <path d="M128,155 Q195,135 232,175 Q172,158 128,162 Z"/>
+    <path d="M128,155 Q125,85 155,75 Q142,120 128,158 Z"/>
+  </g>
+  <!-- Beach umbrella -->
+  <path d="M415,355 L420,285" stroke="#7c2d12" stroke-width="5"/>
+  <path d="M368,292 Q420,248 472,292 Z" fill="#ef4444"/>
+  <path d="M394,292 Q420,256 446,292 Z" fill="#ffffff"/>
+</svg>

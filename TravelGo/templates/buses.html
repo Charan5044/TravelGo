@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block title %}Bus Booking — TravelGo{% endblock %}
+
+{% block content %}
+<section class="theme-banner banner-red">
+  <div class="container position-relative" style="z-index:2;">
+    <span class="badge bg-white text-danger fw-bold mb-2">
+      <i class="bi bi-bus-front-fill me-1"></i>Bus Booking
+    </span>
+    <h2 class="fw-bold mb-1">Comfortable Intercity Buses</h2>
+    <p class="mb-0 text-white-50">Search AC sleepers &amp; express coaches and pick your exact seat.</p>
+  </div>
+</section>
+
+<section class="container py-4">
+  <!-- SEARCH CARD -->
+  <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+    <datalist id="busCities">
+      {% for c in cities %}<option value="{{ c }}"></option>{% endfor %}
+    </datalist>
+    <form action="{{ url_for('buses') }}" method="get" class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label small fw-semibold text-muted">From</label>
+        <input type="text" name="source" id="bus-from" list="busCities" value="{{ source }}" class="form-control" placeholder="e.g., Delhi" />
+      </div>
+      <div class="col-auto d-none d-md-flex align-items-center justify-content-center pb-1">
+        <button type="button" class="swap-btn" data-swap-from="bus-from" data-swap-to="bus-to" title="Swap cities">
+          <i class="bi bi-arrow-left-right text-danger"></i>
+        </button>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small fw-semibold text-muted">To</label>
+        <input type="text" name="destination" id="bus-to" list="busCities" value="{{ destination }}" class="form-control" placeholder="e.g., Jaipur" />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small fw-semibold text-muted">Journey Date</label>
+        <input type="date" name="journey_date" value="{{ journey_date }}" min="{{ today_str }}" class="form-control" />
+      </div>
+      <div class="col-6 col-md-1">
+        <label class="form-label small fw-semibold text-muted">Pax</label>
+        <select name="passengers" class="form-select">
+          {% for n in range(1, 7) %}
+            <option value="{{ n }}" {% if n == passengers %}selected{% endif %}>{{ n }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-2 d-grid">
+        <button type="submit" class="btn btn-theme-red"><i class="bi bi-search me-1"></i>Search</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- RESULTS HEADER -->
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-3 gap-2">
+    <div>
+      <h5 class="fw-bold mb-0">
+        {{ buses|length }} Bus{{ 'es' if buses|length != 1 else '' }} Found
+        {% if source or destination %}<span class="text-danger">({{ source or 'Any' }} &rarr; {{ destination or 'Any' }})</span>{% endif %}
+      </h5>
+      <div class="small text-muted">Journey Date: <strong>{{ journey_date }}</strong> &bull; Demo catalog ({{ total_available }} total routes)</div>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+      {% if source or destination %}
+        <a href="{{ url_for('buses', journey_date=journey_date) }}" class="btn btn-sm btn-outline-secondary rounded-pill">Show All</a>
+      {% endif %}
+      <form method="get" action="{{ url_for('buses') }}" class="d-flex align-items-center gap-2">
+        <input type="hidden" name="source" value="{{ source }}" />
+        <input type="hidden" name="destination" value="{{ destination }}" />
+        <input type="hidden" name="journey_date" value="{{ journey_date }}" />
+        <input type="hidden" name="passengers" value="{{ passengers }}" />
+        <select name="sort" class="form-select form-select-sm" onchange="this.form.submit()">
+          <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+          <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+          <option value="rating" {% if sort_by == 'rating' %}selected{% endif %}>Highest Rated</option>
+          <option value="departure" {% if sort_by == 'departure' %}selected{% endif %}>Earliest Departure</option>
+        </select>
+      </form>
+    </div>
+  </div>
+
+  <!-- BUS LIST -->
+  {% if buses %}
+    <div class="d-flex flex-column gap-3">
+      {% for bus in buses %}
+        <div class="result-card accent-red p-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-lg-3">
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <h5 class="fw-bold mb-0">{{ bus.provider }}</h5>
+                <span class="badge bg-success small"><i class="bi bi-star-fill me-1"></i>{{ bus.rating }}</span>
+              </div>
+              <div class="small text-muted">{{ bus.bus_type }}</div>
+              <div class="small text-danger fw-semibold mt-1">Code: {{ bus.code }}</div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <div>
+                  <div class="time-big">{{ bus.departure_time }}</div>
+                  <div class="small fw-semibold">{{ bus.source }}</div>
+                </div>
+                <div class="flex-grow-1 text-center px-2">
+                  <div class="small text-muted fw-semibold">{{ bus.duration }}</div>
+                  <div class="route-line"><span class="line"></span><i class="bi bi-bus-front text-danger"></i><span class="line"></span></div>
+                </div>
+                <div class="text-end">
+                  <div class="time-big">{{ bus.arrival_time }}</div>
+                  <div class="small fw-semibold">{{ bus.destination }}</div>
+                </div>
+              </div>
+              <div class="small text-muted mt-2">
+                <i class="bi bi-geo-alt me-1"></i>{{ bus.boarding_point }} &rarr; {{ bus.dropping_point }}
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                {% for am in bus.amenities[:4] %}
+                  <span class="badge badge-soft-red rounded-pill fw-normal">{{ am }}</span>
+                {% endfor %}
+              </div>
+              <div class="small fw-semibold {% if bus.seats_left < 6 %}text-danger{% else %}text-success{% endif %}">
+                <i class="bi bi-grid-3x3-gap-fill me-1"></i>{{ bus.seats_left }} of {{ all_seats|length }} seats available
+              </div>
+            </div>
+
+            <div class="col-lg-2 text-lg-end">
+              <div class="price-big text-danger">{{ bus.price|inr }}</div>
+              <div class="small text-muted mb-2">per seat</div>
+              <button type="button" class="btn btn-theme-red w-100 rounded-pill" data-bs-toggle="collapse" data-bs-target="#seatDrawer-{{ bus.trip_id }}">
+                Select Seats
+              </button>
+            </div>
+          </div>
+
+          <!-- COLLAPSIBLE INTERACTIVE SEAT PICKER -->
+          <div class="collapse mt-4 pt-3 border-top" id="seatDrawer-{{ bus.trip_id }}">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-7">
+                <div class="bus-shell mx-auto mx-lg-0"
+                     data-seat-map
+                     data-unit-price="{{ bus.price }}"
+                     data-max-seats="6"
+                     data-target-input="seats-input-{{ bus.trip_id }}"
+                     data-label-id="seats-label-{{ bus.trip_id }}"
+                     data-fare-id="seats-fare-{{ bus.trip_id }}"
+                     data-continue-btn="seats-btn-{{ bus.trip_id }}">
+                  <div class="driver-indicator">
+                    <i class="bi bi-vinyl-fill"></i> FRONT / DRIVER
+                  </div>
+                  <div class="seat-grid">
+                    {% for seat in all_seats %}
+                      {% set is_booked = seat in bus.booked_seats %}
+                      <button type="button"
+                              class="seat-btn {% if is_booked %}booked{% endif %}"
+                              data-seat="{{ seat }}"
+                              {% if is_booked %}disabled title="Already booked"{% else %}title="Click to select seat {{ seat }}"{% endif %}>
+                        {{ seat }}
+                      </button>
+                    {% endfor %}
+                  </div>
+                  <div class="d-flex flex-wrap gap-3 small text-muted mt-3">
+                    <span><span class="seat-legend-box bg-white border border-secondary me-1"></span>Available</span>
+                    <span><span class="seat-legend-box bg-danger me-1"></span>Selected</span>
+                    <span><span class="seat-legend-box bg-secondary bg-opacity-25 border me-1"></span>Booked</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <form action="{{ url_for('book_item', category='bus', item_id=bus.trip_id) }}" method="get" class="bg-light rounded-4 p-3 border">
+                  <input type="hidden" name="journey_date" value="{{ journey_date }}" />
+                  <input type="hidden" name="seats" id="seats-input-{{ bus.trip_id }}" value="" />
+                  <h6 class="fw-bold mb-2 text-danger"><i class="bi bi-ticket-detailed me-1"></i>Your Seat Selection</h6>
+                  <div class="d-flex justify-content-between small mb-2">
+                    <span class="text-muted">Selected Seats:</span>
+                    <strong id="seats-label-{{ bus.trip_id }}">None selected</strong>
+                  </div>
+                  <div class="d-flex justify-content-between small mb-3">
+                    <span class="text-muted">Estimated Base Fare:</span>
+                    <strong class="text-danger fs-6" id="seats-fare-{{ bus.trip_id }}">₹0</strong>
+                  </div>
+                  <button type="submit" id="seats-btn-{{ bus.trip_id }}" class="btn btn-theme-red w-100 rounded-pill" disabled>
+                    Continue to Booking <i class="bi bi-arrow-right ms-1"></i>
+                  </button>
+                  <div class="form-text text-center mt-2">Select 1–6 seats above. 5% demo GST calculated at checkout.</div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card border-0 shadow-sm rounded-4 p-5 text-center">
+      <i class="bi bi-bus-front fs-1 text-danger opacity-50 mb-2"></i>
+      <h5 class="fw-bold">No matching buses found</h5>
+      <p class="text-muted small mb-3">Try clearing your city filter to browse all {{ total_available }} available demo routes (e.g., Delhi &rarr; Jaipur, Mumbai &rarr; Goa).</p>
+      <div><a href="{{ url_for('buses') }}" class="btn btn-theme-red rounded-pill px-4">View All Buses</a></div>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

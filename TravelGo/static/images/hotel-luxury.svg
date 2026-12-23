@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Luxury resort hotel illustration">
+  <defs>
+    <linearGradient id="lhSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="55%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#f5d0fe"/>
+    </linearGradient>
+    <linearGradient id="lhPool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#lhSky)"/>
+  <circle cx="485" cy="92" r="32" fill="#fef3c7" opacity="0.9"/>
+  <!-- Modern resort building -->
+  <rect x="90" y="135" width="420" height="145" fill="#f8fafc" rx="6"/>
+  <rect x="90" y="135" width="420" height="14" fill="#6d28d9" rx="3"/>
+  <!-- Glowing suite windows -->
+  <g fill="#fde68a">
+    <rect x="118" y="168" width="54" height="36" rx="4"/>
+    <rect x="192" y="168" width="54" height="36" rx="4"/>
+    <rect x="266" y="168" width="68" height="36" rx="4"/>
+    <rect x="354" y="168" width="54" height="36" rx="4"/>
+    <rect x="428" y="168" width="54" height="36" rx="4"/>
+    <rect x="118" y="220" width="54" height="36" rx="4"/>
+    <rect x="192" y="220" width="54" height="36" rx="4"/>
+    <rect x="354" y="220" width="54" height="36" rx="4"/>
+    <rect x="428" y="220" width="54" height="36" rx="4"/>
+  </g>
+  <!-- Lobby -->
+  <rect x="262" y="218" width="76" height="62" fill="#5b21b6" rx="4"/>
+  <rect x="276" y="232" width="48" height="48" fill="#fef08a" opacity="0.85" rx="3"/>
+  <!-- Deck -->
+  <rect x="0" y="280" width="600" height="120" fill="#e9d5ff"/>
+  <!-- Infinity pool -->
+  <rect x="85" y="302" width="430" height="72" rx="10" fill="url(#lhPool)"/>
+  <g fill="#ffffff" opacity="0.32">
+    <rect x="115" y="320" width="120" height="5" rx="2.5"/>
+    <rect x="355" y="346" width="130" height="5" rx="2.5"/>
+    <rect x="200" y="356" width="90" height="4" rx="2"/>
+  </g>
+  <!-- Palms -->
+  <path d="M52,320 Q42,225 65,172" stroke="#3b0764" stroke-width="9" fill="none"/>
+  <path d="M548,320 Q558,225 535,172" stroke="#3b0764" stroke-width="9" fill="none"/>
+  <g fill="#2e1065">
+    <path d="M65,172 Q25,152 12,182 Q48,172 65,176 Z"/>
+    <path d="M65,172 Q105,150 118,178 Q82,172 65,176 Z"/>
+    <path d="M535,172 Q495,150 482,178 Q518,172 535,176 Z"/>
+    <path d="M535,172 Q575,152 588,182 Q552,172 535,176 Z"/>
+  </g>
+</svg>

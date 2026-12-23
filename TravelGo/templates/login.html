@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Login — TravelGo{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9 col-xl-8">
+        <div class="auth-card row g-0">
+          <div class="col-md-5 auth-side d-none d-md-flex">
+            <div>
+              <span class="badge bg-white text-primary fw-bold mb-3">Welcome Back</span>
+              <h3 class="fw-bold mb-3">Sign In to TravelGo</h3>
+              <p class="small text-white-50 mb-4">
+                Access your dashboard, continue booking your next getaway, review booking IDs, or cancel demo trips anytime.
+              </p>
+            </div>
+            <div class="small text-white-50 pt-4 border-top border-light border-opacity-25">
+              Protected by Flask sessions &amp; CSRF validation.
+            </div>
+          </div>
+
+          <div class="col-md-7 p-4 p-lg-5">
+            <h3 class="fw-bold mb-1">Log In</h3>
+            <p class="text-muted small mb-4">Enter your registered email and password.</p>
+
+            <form action="{{ url_for('login') }}" method="post">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <input type="hidden" name="next" value="{{ next_url }}" />
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold small" for="login-email">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                  <input type="email" class="form-control" id="login-email" name="email" value="{{ email_prefill }}" placeholder="you@example.com" required autofocus />
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold small" for="login-password">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                  <input type="password" class="form-control" id="login-password" name="password" placeholder="Enter your password" required />
+                  <button type="button" class="btn btn-outline-secondary" data-toggle-password="login-password" aria-label="Toggle password">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Log In
+              </button>
+            </form>
+
+            <p class="text-center small text-muted mt-4 mb-0">
+              New to TravelGo?
+              <a href="{{ url_for('register') }}" class="fw-semibold text-decoration-none">Create an account</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

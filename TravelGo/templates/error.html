@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} — TravelGo{% endblock %}
+
+{% block content %}
+<section class="container py-5 text-center">
+  <div class="py-5">
+    <div class="display-1 fw-bold text-primary opacity-75">{{ code }}</div>
+    <h2 class="fw-bold mb-2">{{ title }}</h2>
+    <p class="text-muted mb-4">{{ message }}</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary rounded-pill px-4 fw-semibold">
+      <i class="bi bi-house-door-fill me-1"></i>Return Home
+    </a>
+  </div>
+</section>
+{% endblock %}

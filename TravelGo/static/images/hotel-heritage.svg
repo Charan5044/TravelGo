@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Heritage palace hotel illustration">
+  <defs>
+    <linearGradient id="hhSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="60%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="hhStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#hhSky)"/>
+  <circle cx="115" cy="88" r="34" fill="#fef9c3" opacity="0.9"/>
+  <!-- Heritage Facade -->
+  <rect x="75" y="135" width="450" height="175" fill="url(#hhStone)" rx="4"/>
+  <!-- Domes -->
+  <g fill="#fde68a">
+    <path d="M250,135 Q300,62 350,135 Z"/>
+    <path d="M110,135 Q140,92 170,135 Z"/>
+    <path d="M430,135 Q460,92 490,135 Z"/>
+  </g>
+  <!-- Arches -->
+  <g fill="#5b21b6" opacity="0.88">
+    <path d="M112,310 v-68 a28,28 0 0 1 56,0 v68 z"/>
+    <path d="M192,310 v-68 a28,28 0 0 1 56,0 v68 z"/>
+    <path d="M272,310 v-76 a28,28 0 0 1 56,0 v76 z"/>
+    <path d="M352,310 v-68 a28,28 0 0 1 56,0 v68 z"/>
+    <path d="M432,310 v-68 a28,28 0 0 1 56,0 v68 z"/>
+  </g>
+  <!-- Courtyard water reflection -->
+  <rect x="0" y="310" width="600" height="90" fill="#4c1d95"/>
+  <rect x="135" y="328" width="330" height="54" rx="8" fill="#60a5fa" opacity="0.65"/>
+  <g fill="#fef3c7" opacity="0.4">
+    <rect x="200" y="344" width="200" height="5" rx="2.5"/>
+    <rect x="240" y="362" width="120" height="4" rx="2"/>
+  </g>
+</svg>

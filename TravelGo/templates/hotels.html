@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Hotel Booking — TravelGo{% endblock %}
+
+{% block content %}
+<section class="theme-banner banner-purple">
+  <div class="container position-relative" style="z-index:2;">
+    <span class="badge bg-white fw-bold mb-2" style="color:#7c3aed;">
+      <i class="bi bi-buildings-fill me-1"></i>Hotel Booking
+    </span>
+    <h2 class="fw-bold mb-1">Luxury Resorts &amp; Budget Stays</h2>
+    <p class="mb-0 text-white-50">Filter stays by destination, check-in/out dates, and Luxury vs. Budget tier.</p>
+  </div>
+</section>
+
+<section class="container py-4">
+  <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+    <datalist id="hotelCities">
+      {% for c in cities %}<option value="{{ c }}"></option>{% endfor %}
+    </datalist>
+    <form action="{{ url_for('hotels') }}" method="get" class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label small fw-semibold text-muted">Destination / Hotel</label>
+        <input type="text" name="city" list="hotelCities" value="{{ city }}" class="form-control" placeholder="e.g., Goa, Jaipur, Manali" />
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label small fw-semibold text-muted">Check-in</label>
+        <input type="date" name="check_in" value="{{ check_in }}" min="{{ today_str }}" class="form-control" />
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label small fw-semibold text-muted">Check-out</label>
+        <input type="date" name="check_out" value="{{ check_out }}" min="{{ tomorrow_str }}" class="form-control" />
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label small fw-semibold text-muted">Guests</label>
+        <select name="guests" class="form-select">
+          {% for n in range(1, 9) %}
+            <option value="{{ n }}" {% if n == guests %}selected{% endif %}>{{ n }} Guest{{ 's' if n > 1 else '' }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-1">
+        <label class="form-label small fw-semibold text-muted">Tier</label>
+        <select name="tier" class="form-select">
+          <option value="all" {% if tier == 'all' %}selected{% endif %}>All</option>
+          <option value="luxury" {% if tier == 'luxury' %}selected{% endif %}>Luxury</option>
+          <option value="budget" {% if tier == 'budget' %}selected{% endif %}>Budget</option>
+        </select>
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-theme-purple"><i class="bi bi-search me-1"></i>Search</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- TIER FILTER PILLS & SORT -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <a href="{{ url_for('hotels', city=city, check_in=check_in, check_out=check_out, guests=guests, tier='all', sort=sort_by) }}" class="btn btn-sm btn-outline-theme-purple rounded-pill px-3 {% if tier == 'all' %}active{% endif %}">All Stays</a>
+      <a href="{{ url_for('hotels', city=city, check_in=check_in, check_out=check_out, guests=guests, tier='luxury', sort=sort_by) }}" class="btn btn-sm btn-outline-theme-purple rounded-pill px-3 {% if tier == 'luxury' %}active{% endif %}"><i class="bi bi-gem me-1"></i>Luxury</a>
+      <a href="{{ url_for('hotels', city=city, check_in=check_in, check_out=check_out, guests=guests, tier='budget', sort=sort_by) }}" class="btn btn-sm btn-outline-theme-purple rounded-pill px-3 {% if tier == 'budget' %}active{% endif %}"><i class="bi bi-wallet2 me-1"></i>Budget</a>
+      <span class="small text-muted ms-2">{{ hotels|length }} propert{{ 'ies' if hotels|length != 1 else 'y' }} &bull; {{ nights }} night{{ 's' if nights > 1 else '' }}</span>
+    </div>
+
+    <form method="get" action="{{ url_for('hotels') }}">
+      <input type="hidden" name="city" value="{{ city }}" />
+      <input type="hidden" name="tier" value="{{ tier }}" />
+      <input type="hidden" name="check_in" value="{{ check_in }}" />
+      <input type="hidden" name="check_out" value="{{ check_out }}" />
+      <input type="hidden" name="guests" value="{{ guests }}" />
+      <select name="sort" class="form-select form-select-sm" onchange="this.form.submit()">
+        <option value="rating" {% if sort_by == 'rating' %}selected{% endif %}>Highest Rated</option>
+        <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+      </select>
+    </form>
+  </div>
+
+  {% if hotels %}
+    <div class="row g-4">
+      {% for hotel in hotels %}
+        <div class="col-md-6 col-lg-4">
+          <div class="result-card accent-purple h-100 d-flex flex-column" style="border-left:none;border-top:5px solid #7c3aed;">
+            <div class="position-relative">
+              <img src="{{ url_for('static', filename=hotel.image) }}" alt="{{ hotel.name }}" class="hotel-img" />
+              <span class="badge position-absolute top-0 start-0 m-2 {% if hotel.tier == 'luxury' %}bg-warning text-dark{% else %}bg-light text-dark{% endif %} rounded-pill fw-bold shadow-sm">
+                {% if hotel.tier == 'luxury' %}<i class="bi bi-gem me-1"></i>Luxury {{ hotel.star_rating }}&#9733;{% else %}<i class="bi bi-tag-fill me-1"></i>Budget {{ hotel.star_rating }}&#9733;{% endif %}
+              </span>
+              <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-2 rounded-pill">
+                <i class="bi bi-star-fill text-warning me-1"></i>{{ hotel.rating }} ({{ hotel.reviews_count }})
+              </span>
+            </div>
+
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <h5 class="fw-bold mb-1">{{ hotel.name }}</h5>
+              <div class="small text-muted mb-2"><i class="bi bi-geo-alt-fill me-1" style="color:#7c3aed;"></i>{{ hotel.location }}</div>
+              <p class="small text-muted mb-3">{{ hotel.description }}</p>
+
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                {% for am in hotel.amenities[:4] %}
+                  <span class="badge badge-soft-purple rounded-pill fw-normal">{{ am }}</span>
+                {% endfor %}
+              </div>
+
+              <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-end gap-2">
+                <div>
+                  <div class="price-big" style="color:#7c3aed;">{{ hotel.price_per_night|inr }}</div>
+                  <div class="small text-muted">per night &bull; {{ hotel.estimated_stay|inr }} for {{ nights }}N</div>
+                  <div class="small fw-semibold {% if hotel.rooms_left == 0 %}text-danger{% elif hotel.rooms_left <= 4 %}text-warning{% else %}text-success{% endif %}">
+                    {{ hotel.rooms_left }} room{{ 's' if hotel.rooms_left != 1 else '' }} left
+                  </div>
+                </div>
+                {% if hotel.rooms_left > 0 %}
+                  <a href="{{ url_for('book_item', category='hotel', item_id=hotel.hotel_id, check_in=check_in, check_out=check_out, guests=guests) }}" class="btn btn-theme-purple rounded-pill px-3">
+                    Book Now
+                  </a>
+                {% else %}
+                  <button class="btn btn-secondary rounded-pill px-3" disabled>Sold Out</button>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card border-0 shadow-sm rounded-4 p-5 text-center">
+      <i class="bi bi-buildings fs-1 opacity-50 mb-2" style="color:#7c3aed;"></i>
+      <h5 class="fw-bold">No matching hotels found</h5>
+      <p class="text-muted small mb-3">Try resetting your city or tier filter to explore all {{ total_available }} hotels.</p>
+      <div><a href="{{ url_for('hotels') }}" class="btn btn-theme-purple rounded-pill px-4">View All Hotels</a></div>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

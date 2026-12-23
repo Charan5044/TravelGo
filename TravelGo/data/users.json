@@ -1,0 +1,10 @@
+{
+  "pacharlasuneetha@gmail.com": {
+    "user_id": "USR-9078BFF8",
+    "full_name": "Pacharla Charan",
+    "email": "pacharlasuneetha@gmail.com",
+    "phone": "7337456737",
+    "password_hash": "scrypt:32768:8:1$d8LulqcldHrXV6z0$47ed8e4c4495da715146d0c63f01a14270b2f2e6b493e59ee6b00c88204b21d383c1c1b0ae5407e1cf991175ad11f7ee8e355a55ad1d1d2a30bfeea9e8fd6bf6",
+    "created_at": "2026-12-22T09:08:58+00:00"
+  }
+}

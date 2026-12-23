@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — TravelGo{% endblock %}
+
+{% block content %}
+<section class="theme-banner banner-navy">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 position-relative" style="z-index:2;">
+      <div>
+        <span class="badge bg-white bg-opacity-25 text-white fw-semibold mb-2">
+          <i class="bi bi-speedometer2 me-1"></i>Traveller Dashboard
+        </span>
+        <h2 class="fw-bold mb-1">Welcome back, {{ current_user.full_name }}!</h2>
+        <p class="mb-0 text-white-50 small">{{ current_user.email }} &bull; {{ current_user.phone or 'No phone added' }}</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('my_bookings') }}" class="btn btn-light fw-semibold rounded-pill px-4">
+          <i class="bi bi-ticket-perforated-fill text-primary me-1"></i>My Bookings
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-4">
+  <!-- KPI STATS -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="stat-card d-flex align-items-center gap-3">
+        <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-journal-check"></i></div>
+        <div>
+          <div class="text-muted small">Total Bookings</div>
+          <div class="fs-4 fw-bold">{{ total_bookings }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card d-flex align-items-center gap-3">
+        <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-check-circle-fill"></i></div>
+        <div>
+          <div class="text-muted small">Confirmed</div>
+          <div class="fs-4 fw-bold">{{ confirmed_count }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card d-flex align-items-center gap-3">
+        <div class="stat-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-x-circle-fill"></i></div>
+        <div>
+          <div class="text-muted small">Cancelled</div>
+          <div class="fs-4 fw-bold">{{ cancelled_count }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:#f5f3ff;color:#7c3aed;"><i class="bi bi-wallet2"></i></div>
+        <div>
+          <div class="text-muted small">Demo Spend</div>
+          <div class="fs-4 fw-bold">{{ total_spend|inr }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK BOOKING SHORTCUTS -->
+  <h5 class="fw-bold mb-3">Quick Book a Service</h5>
+  <div class="row g-3 mb-5">
+    <div class="col-sm-6 col-lg-3">
+      <a href="{{ url_for('buses') }}" class="cat-card cat-bus p-3 flex-row align-items-center gap-3">
+        <div class="cat-icon mb-0" style="width:48px;height:48px;font-size:1.3rem;"><i class="bi bi-bus-front-fill"></i></div>
+        <div>
+          <div class="fw-bold">Buses</div>
+          <div class="small text-muted">{{ counts_by_cat.bus }} active</div>
+        </div>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <a href="{{ url_for('flights') }}" class="cat-card cat-flight p-3 flex-row align-items-center gap-3">
+        <div class="cat-icon mb-0" style="width:48px;height:48px;font-size:1.3rem;"><i class="bi bi-airplane-fill"></i></div>
+        <div>
+          <div class="fw-bold">Flights</div>
+          <div class="small text-muted">{{ counts_by_cat.flight }} active</div>
+        </div>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <a href="{{ url_for('trains') }}" class="cat-card cat-train p-3 flex-row align-items-center gap-3">
+        <div class="cat-icon mb-0" style="width:48px;height:48px;font-size:1.3rem;"><i class="bi bi-train-front-fill"></i></div>
+        <div>
+          <div class="fw-bold">Trains</div>
+          <div class="small text-muted">{{ counts_by_cat.train }} active</div>
+        </div>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <a href="{{ url_for('hotels') }}" class="cat-card cat-hotel p-3 flex-row align-items-center gap-3">
+        <div class="cat-icon mb-0" style="width:48px;height:48px;font-size:1.3rem;"><i class="bi bi-buildings-fill"></i></div>
+        <div>
+          <div class="fw-bold">Hotels</div>
+          <div class="small text-muted">{{ counts_by_cat.hotel }} active</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- RECENT BOOKINGS -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">Recent Bookings</h5>
+    <a href="{{ url_for('my_bookings') }}" class="small fw-semibold text-decoration-none">View all &rarr;</a>
+  </div>
+
+  {% if recent_bookings %}
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light small text-muted">
+            <tr>
+              <th>Booking ID</th>
+              <th>Category</th>
+              <th>Service &amp; Route</th>
+              <th>Travel Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in recent_bookings %}
+              {% set meta = category_meta.get(b.category, category_meta['bus']) %}
+              <tr>
+                <td class="fw-bold font-monospace small">{{ b.booking_id }}</td>
+                <td><span class="badge badge-soft-{{ meta.theme }} rounded-pill"><i class="bi {{ meta.icon }} me-1"></i>{{ meta.singular }}</span></td>
+                <td>
+                  <div class="fw-semibold small">{{ b.title }}</div>
+                  <div class="text-muted" style="font-size:0.78rem;">{{ b.route_or_location }}</div>
+                </td>
+                <td class="small">{{ b.journey_date }}</td>
+                <td class="fw-bold small">{{ b.total_amount|inr }}</td>
+                <td>
+                  <span class="badge {% if b.status == 'Confirmed' %}bg-success{% else %}bg-secondary{% endif %} rounded-pill">{{ b.status }}</span>
+                </td>
+                <td class="text-end">
+                  <a href="{{ url_for('booking_confirmation', booking_id=b.booking_id) }}" class="btn btn-sm btn-outline-primary rounded-pill">View</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% else %}
+    <div class="card border-0 shadow-sm rounded-4 p-5 text-center">
+      <i class="bi bi-luggage fs-1 text-primary opacity-50 mb-2"></i>
+      <h5 class="fw-bold">No bookings yet</h5>
+      <p class="text-muted small mb-3">Search for a bus, flight, train, or hotel to create your first demo booking.</p>
+      <div>
+        <a href="{{ url_for('index') }}" class="btn btn-primary rounded-pill px-4 fw-semibold">Start Exploring</a>
+      </div>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
